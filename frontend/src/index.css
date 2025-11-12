@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 1. Define the base color palette variables */
+:root {
+  /* Light Mode Palette (Default) */
+  --background: #f1f5f9; /* slate-100 */
+  --foreground: #0f172a; /* slate-900 */
+  
+  --surface-light: #ffffff; /* white */
+  --surface-medium: #e2e8f0; /* slate-200 */
+  --surface-dark: #cbd5e1; /* slate-300 */
+  
+  /* Accent Colors */
+  --accent-DEFAULT: #4f46e5; /* indigo-600 */
+  --accent-light: #6366f1; /* indigo-500 */
+  --accent-dark: #4338ca; /* indigo-700 */
+
+  /* Player & Action Colors */
+  --player-color: #2563eb; /* blue-600 */
+  --opponent-color: #e11d48; /* rose-600 */
+  --warning-color: #f59e0b; /* amber-500 */
+  --danger-color: #dc2626; /* red-600 */
+}
+
+@media (prefers-color-scheme: dark) {
+  /* Dark Mode Palette */
+  :root {
+    --background: #0f172a; /* slate-900 */
+    --foreground: #f1f5f9; /* slate-100 */
+    
+    --surface-light: #1e293b; /* slate-800 */
+    --surface-medium: #334155; /* slate-700 */
+    --surface-dark: #475569; /* slate-600 */
+
+    /* Accent Colors */
+    --accent-DEFAULT: #6366f1; /* indigo-500 */
+    --accent-light: #818cf8; /* indigo-400 */
+    --accent-dark: #4f46e5; /* indigo-600 */
+
+    /* Player & Action Colors */
+    --player-color: #60a5fa; /* blue-400 */
+    --opponent-color: #fb7185; /* rose-400 */
+    --warning-color: #fcd34d; /* amber-300 */
+    --danger-color: #f87171; /* red-400 */
+  }
+}
+
+/* 2. Apply base styles */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* 3. Add custom component styles (like inputs) */
+input[type="text"],
+input[type="password"] {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--surface-light);
+  color: var(--foreground);
+  border: 1px solid var(--surface-medium);
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+  outline: none;
+  ring: 2px;
+  ring-color: var(--accent-DEFAULT);
+  border-color: var(--accent-DEFAULT);
+}
+
+/* 4. Utility classes */
+.text-accent {
+  color: var(--accent-DEFAULT);
+}
+
+.text-accent-light {
+  color: var(--accent-light);
+}
+
+.text-accent-dark {
+  color: var(--accent-dark);
+}
+
+.text-player {
+  color: var(--player-color);
+}
+
+.text-opponent {
+  color: var(--opponent-color);
+}
+
+.text-warning {
+  color: var(--warning-color);
+}
+
+.text-danger {
+  color: var(--danger-color);
+}
+
+.bg-accent {
+  background-color: var(--accent-DEFAULT);
+}
+
+.bg-accent-light {
+  background-color: var(--accent-light);
+}
+
+.bg-accent-dark {
+  background-color: var(--accent-dark);
+}
+
+.bg-surface-light {
+  background-color: var(--surface-light);
+}
+
+.bg-surface-medium {
+  background-color: var(--surface-medium);
+}
+
+.bg-surface-dark {
+  background-color: var(--surface-dark);
+}
+
+.bg-player {
+  background-color: var(--player-color);
+}
+
+.bg-opponent {
+  background-color: var(--opponent-color);
+}
+
+.bg-warning {
+  background-color: var(--warning-color);
+}
+
+.bg-danger {
+  background-color: var(--danger-color);
+}
+
+/* Animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out;
+}
+
